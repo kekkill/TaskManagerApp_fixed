@@ -1,0 +1,411 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AssignmentMessage" xml:space="preserve">
+    <value>Не назначен</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="ChooseWorker" xml:space="preserve">
+    <value>Выберите работника</value>
+  </data>
+  <data name="EmptyField" xml:space="preserve">
+    <value>Поле не может быть пустым</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="LanguageSelection" xml:space="preserve">
+    <value>Выберите ваш язык</value>
+  </data>
+  <data name="LanguageSelectionDescription" xml:space="preserve">
+    <value>Выберите язык</value>
+  </data>
+  <data name="LoginWindow_Username" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="LoginWindow_Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="MainWindow_AddProcessLabel" xml:space="preserve">
+    <value>Введите название процесса</value>
+  </data>
+  <data name="MainWindow_AddProcessTitle" xml:space="preserve">
+    <value>Добавить процесс</value>
+  </data>
+  <data name="MainWindow_AddTaskLabel" xml:space="preserve">
+    <value>Введите название задачи</value>
+  </data>
+  <data name="MainWindow_AddTaskTitle" xml:space="preserve">
+    <value>Добавить задачу</value>
+  </data>
+  <data name="MainWindow_AdminOnlyAddProcesses" xml:space="preserve">
+    <value>Только администратор может добавлять процессы</value>
+  </data>
+  <data name="MainWindow_AdminOnlyEditProcesses" xml:space="preserve">
+    <value>Только администратор может менять процесс</value>
+  </data>
+  <data name="MainWindow_ConfirmationTitle" xml:space="preserve">
+    <value>Подтверждение</value>
+  </data>
+  <data name="MainWindow_DataUpdated" xml:space="preserve">
+    <value>Данные успешно обновлены</value>
+  </data>
+  <data name="MainWindow_DeleteProcessConfirmation" xml:space="preserve">
+    <value>Удалить процесс '{0}' и все его задачи?</value>
+  </data>
+  <data name="MainWindow_DeleteTaskConfirmation" xml:space="preserve">
+    <value>Удалить задачу '{0}'?</value>
+  </data>
+  <data name="MainWindow_EditProcessLabel" xml:space="preserve">
+    <value>Удалить процесс?</value>
+  </data>
+  <data name="MainWindow_EditProcessTitle" xml:space="preserve">
+    <value>Введите название процесса</value>
+  </data>
+  <data name="MainWindow_EditTaskLabel" xml:space="preserve">
+    <value>Введите название задачи</value>
+  </data>
+  <data name="MainWindow_EditTaskTitle" xml:space="preserve">
+    <value>Редактировать задачу</value>
+  </data>
+  <data name="MainWindow_ErrorTitle" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="MainWindow_ProcessAddedSuccess" xml:space="preserve">
+    <value>Процесс '{0}' успешно добавлен</value>
+  </data>
+  <data name="MainWindow_ProcessDeletedSuccess" xml:space="preserve">
+    <value>Процесс и все его задачи были удалены</value>
+  </data>
+  <data name="MainWindow_ProcessNameCannotBeEmpty" xml:space="preserve">
+    <value>Название процесса не может быть пустым</value>
+  </data>
+  <data name="MainWindow_ProcessUpdatedSuccess" xml:space="preserve">
+    <value>Процесс был успешно обновлен</value>
+  </data>
+  <data name="MainWindow_SelectProcessFirst" xml:space="preserve">
+    <value>Сперва выберите процесс для добавления задачи</value>
+  </data>
+  <data name="MainWindow_SuccessTitle" xml:space="preserve">
+    <value>Успех</value>
+  </data>
+  <data name="MainWindow_TaskAddedSuccess" xml:space="preserve">
+    <value>Задание '{0}' было успешно добавлено</value>
+  </data>
+  <data name="MainWindow_TaskDeletedSuccess" xml:space="preserve">
+    <value>Задание удалено</value>
+  </data>
+  <data name="MainWindow_TaskNameCannotBeEmpty" xml:space="preserve">
+    <value>Название задачи не может быть пустым</value>
+  </data>
+  <data name="MainWindow_TaskUpdatedSuccess" xml:space="preserve">
+    <value>Задание успешно обновлено</value>
+  </data>
+  <data name="MainWindow_Title" xml:space="preserve">
+    <value>Менеджер задач</value>
+  </data>
+  <data name="MainWindow_WarningTitle" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="MainWindow_WorkerCanDeleteOnlyOwnTasks" xml:space="preserve">
+    <value>Можно удалять только свои задачи</value>
+  </data>
+  <data name="MainWindow_WorkerCanEditOnlyOwnTasks" xml:space="preserve">
+    <value>Можно редактировать только свои задачи</value>
+  </data>
+  <data name="MainWindow_YourTasksCount" xml:space="preserve">
+    <value>(ваши задачи)</value>
+  </data>
+  <data name="LoginWindow_TaskManager" xml:space="preserve">
+    <value>Система управления задачами</value>
+  </data>
+  <data name="UncorrectNamePasswordMessage" xml:space="preserve">
+    <value>Неверное имя пользователя или пароль</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Внимание</value>
+  </data>
+  <data name="LoginWindow_Login" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="LoginWindow_Register" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="LoginWindow_Authorization" xml:space="preserve">
+    <value>Авторизация</value>
+  </data>
+  <data name="MainWindow_SystemTitle" xml:space="preserve">
+    <value>Система управления задачами</value>
+  </data>
+  <data name="MainWindow_TabProcesses" xml:space="preserve">
+    <value>Процессы</value>
+  </data>
+  <data name="MainWindow_RefreshButton" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="MainWindow_AddProcessButton" xml:space="preserve">
+    <value> Добавить процесс</value>
+  </data>
+  <data name="MainWindow_EditButton" xml:space="preserve">
+    <value> Редактировать</value>
+  </data>
+  <data name="MainWindow_IDColumn" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="MainWindow_ProcessNameColumn" xml:space="preserve">
+    <value>Название процесса</value>
+  </data>
+  <data name="MainWindow_TaskCountColumn" xml:space="preserve">
+    <value>Кол-во задач</value>
+  </data>
+  <data name="MainWindow_CreatedColumn" xml:space="preserve">
+    <value>Создан</value>
+  </data>
+  <data name="MainWindow_ActionsColumn" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="MainWindow_DeleteButton" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="MainWindow_TabTasks" xml:space="preserve">
+    <value>Задачи</value>
+  </data>
+  <data name="MainWindow_AddTaskButton" xml:space="preserve">
+    <value>Добавить задачу</value>
+  </data>
+  <data name="MainWindow_TaskNameColumn" xml:space="preserve">
+    <value>Название задачи</value>
+  </data>
+  <data name="MainWindow_StatusColumn" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="MainWindow_AssignedToColumn" xml:space="preserve">
+    <value>Исполнитель</value>
+  </data>
+  <data name="MainWindow_TotalTasksLabel" xml:space="preserve">
+    <value>Всего задач:</value>
+  </data>
+  <data name="RegisterWindow_Title" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="RegisterWindow_Header" xml:space="preserve">
+    <value>Регистрация нового пользователя</value>
+  </data>
+  <data name="RegisterWindow_UsernameLabel" xml:space="preserve">
+    <value>Имя пользователя:</value>
+  </data>
+  <data name="RegisterWindow_EmailLabel" xml:space="preserve">
+    <value>Email:</value>
+  </data>
+  <data name="RegisterWindow_PasswordLabel" xml:space="preserve">
+    <value>Пароль:</value>
+  </data>
+  <data name="RegisterWindow_RegisterButton" xml:space="preserve">
+    <value>Зарегистрироваться</value>
+  </data>
+  <data name="InputDialog_Title" xml:space="preserve">
+    <value>Диалог ввода</value>
+  </data>
+  <data name="InputDialog_AssignToWorker" xml:space="preserve">
+    <value>Назначить работнику:</value>
+  </data>
+  <data name="DialogButtonPanel_OkButton" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogButtonPanel_CancelButton" xml:space="preserve">
+    <value>ОТМЕНА</value>
+  </data>
+  <data name="ChooseLanguage_Title" xml:space="preserve">
+    <value>Выбор языка</value>
+  </data>
+  <data name="ChooseLanguage_Description" xml:space="preserve">
+    <value>Пожалуйста, выберите предпочитаемый язык интерфейса:</value>
+  </data>
+  <data name="ChooseLanguage_Russian" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="ChooseLanguage_English" xml:space="preserve">
+    <value>Английский</value>
+  </data>
+  <data name="ChooseLanguage_German" xml:space="preserve">
+    <value>Немецкий</value>
+  </data>
+  <data name="ChooseLanguage_NextButton" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="ChooseLanguage_Note" xml:space="preserve">
+    <value>Язык можно изменить позже в настройках приложения.</value>
+  </data>
+  <data name="RegisterWindow_Success" xml:space="preserve">
+    <value>Успех</value>
+  </data>
+  <data name="RegisterWindow_FieldError" xml:space="preserve">
+    <value>Пожалуйста, заполните все поля</value>
+  </data>
+  <data name="RegisterWindow_SymbolError" xml:space="preserve">
+    <value>Пароль должен содержать не менее 6 символов</value>
+  </data>
+  <data name="RegisterWindow_SuccesAuth" xml:space="preserve">
+    <value>Регистрация успешно завершена! Теперь вы можете войти в систему.</value>
+  </data>
+  <data name="RegisterWindow_UserExists" xml:space="preserve">
+    <value>Пользователь с таким именем или email уже существует</value>
+  </data>
+  <data name="RegisterWindow_RegisterFail" xml:space="preserve">
+    <value>Ошибка регистрации:</value>
+  </data>
+  <data name="MainWindow_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить данные. Попробуйте ещё раз</value>
+  </data>
+  <data name="MainWindow_DeleteFailed" xml:space="preserve">
+    <value>Не удалось удалить элемент. Попробуйте ещё раз</value>
+  </data>
+  <data name="MainWindow_ProcessNotFound" xml:space="preserve">
+    <value>Процесс не найден.</value>
+  </data>
+  <data name="MainWindow_TaskNotFound" xml:space="preserve">
+    <value>Задача не была найдена</value>
+  </data>
+  <data name="InitError" xml:space="preserve">
+    <value>Ошибка инициализации</value>
+  </data>
+  <data name="AppInitError" xml:space="preserve">
+    <value>Ошибка инициализации программы</value>
+  </data>
+  <data name="TaskAddError" xml:space="preserve">
+    <value>Ошибка добавления задачи</value>
+  </data>
+  <data name="TaskUpdateError" xml:space="preserve">
+    <value>Ошибка изменения задачи</value>
+  </data>
+  <data name="TaskDeleteError" xml:space="preserve">
+    <value>Ошибка добавления задачи</value>
+  </data>
+  <data name="ProcessAddError" xml:space="preserve">
+    <value>Ошибка добавления процесса</value>
+  </data>
+  <data name="ProcessUpdateError" xml:space="preserve">
+    <value>Ошибка обновления процесса</value>
+  </data>
+  <data name="ProcessDeleteError" xml:space="preserve">
+    <value>Ошибка удаления процесса</value>
+  </data>
+</root>
