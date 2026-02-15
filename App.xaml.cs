@@ -1,8 +1,7 @@
 ﻿using System.Windows;
 
-namespace TaskManagerApp
+namespace TaskManagerApp;
+
+public partial class App : Application
 {
-    public partial class App : Application
-    {
-    }
 }

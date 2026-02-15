@@ -1,26 +1,25 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 
-namespace TaskManagerApp
+namespace TaskManagerApp;
+
+public partial class DialogButtonPanel : UserControl
 {
-    public partial class DialogButtonPanel : UserControl
+    public DialogButtonPanel()
     {
-        public DialogButtonPanel()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+    }
 
-        public event RoutedEventHandler OkClicked;
-        public event RoutedEventHandler CancelClicked;
+    public event RoutedEventHandler OkClicked;
+    public event RoutedEventHandler CancelClicked;
 
-        private void OkButton_Click(object sender, RoutedEventArgs e)
-        {
-            OkClicked?.Invoke(this, e);
-        }
+    private void OkButton_Click(object sender, RoutedEventArgs e)
+    {
+        OkClicked?.Invoke(this, e);
+    }
 
-        private void CancelButton_Click(object sender, RoutedEventArgs e)
-        {
-            CancelClicked?.Invoke(this, e);
-        }
+    private void CancelButton_Click(object sender, RoutedEventArgs e)
+    {
+        CancelClicked?.Invoke(this, e);
     }
 }

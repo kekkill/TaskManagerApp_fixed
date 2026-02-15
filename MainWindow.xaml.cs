@@ -1,15 +1,13 @@
 ﻿using MahApps.Metro.Controls;
-using System.Windows;
 using TaskManagerApp.ViewModels;
 
-namespace TaskManagerApp
+namespace TaskManagerApp;
+
+public partial class MainWindow : MetroWindow
 {
-    public partial class MainWindow : MetroWindow
+    public MainWindow(MainViewModel viewModel)
     {
-        public MainWindow(MainViewModel viewModel)
-        {
-            InitializeComponent();
-            DataContext = viewModel;
-        }
+        InitializeComponent();
+        DataContext = viewModel;
     }
 }

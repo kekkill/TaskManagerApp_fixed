@@ -1,9 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿namespace TaskManagerApp.Data;
 
-namespace TaskManagerApp.Data
+public interface IDbContextFactory
 {
-    public interface IDbContextFactory
-    {
-        AppDbContext CreateContext();
-    }
+    AppDbContext CreateContext();
 }

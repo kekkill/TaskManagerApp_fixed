@@ -5,72 +5,71 @@ using System.Threading.Tasks;
 using TaskManagerApp.Data;
 using TaskManagerApp.Models;
 
-namespace TaskManagerApp.Repositories
+namespace TaskManagerApp.Repositories;
+
+public class EfProcessRepository : IProcessRepository
 {
-    public class EfProcessRepository : IProcessRepository
+    private readonly IDbContextFactory _contextFactory;
+
+    public EfProcessRepository(IDbContextFactory contextFactory)
     {
-        private readonly IDbContextFactory _contextFactory;
+        _contextFactory = contextFactory;
+    }
 
-        public EfProcessRepository(IDbContextFactory contextFactory)
+    public async Task AddAsync(Process process)
+    {
+        using (var context = _contextFactory.CreateContext())
         {
-            _contextFactory = contextFactory;
+            context.Processes.Add(process);
+            await context.SaveChangesAsync();
         }
+    }
 
-        public async Task AddAsync(Process process)
+    public async Task UpdateAsync(Process process)
+    {
+        using (var context = _contextFactory.CreateContext())
         {
-            using (var context = _contextFactory.CreateContext())
-            {
-                context.Processes.Add(process);
-                await context.SaveChangesAsync();
-            }
+            context.Processes.Update(process);
+            await context.SaveChangesAsync();
         }
+    }
 
-        public async Task UpdateAsync(Process process)
+    public async Task DeleteAsync(Process process)
+    {
+        using (var context = _contextFactory.CreateContext())
         {
-            using (var context = _contextFactory.CreateContext())
-            {
-                context.Processes.Update(process);
-                await context.SaveChangesAsync();
-            }
+            context.Processes.Remove(process);
+            await context.SaveChangesAsync();
         }
+    }
 
-        public async Task DeleteAsync(Process process)
+    public async Task<List<Process>> GetAllAsync()
+    {
+        using (var context = _contextFactory.CreateContext())
         {
-            using (var context = _contextFactory.CreateContext())
-            {
-                context.Processes.Remove(process);
-                await context.SaveChangesAsync();
-            }
+            return await context.Processes
+                .OrderBy(p => p.Name)
+                .ToListAsync();
         }
+    }
 
-        public async Task<List<Process>> GetAllAsync()
+    public async Task<List<Process>> GetAllWithTasksAsync()
+    {
+        using (var context = _contextFactory.CreateContext())
         {
-            using (var context = _contextFactory.CreateContext())
-            {
-                return await context.Processes
-                    .OrderBy(p => p.Name)
-                    .ToListAsync();
-            }
+            return await context.Processes
+                .Include(p => p.Tasks)
+                    .ThenInclude(t => t.AssignedToUser)
+                .OrderBy(p => p.Name)
+                .ToListAsync();
         }
+    }
 
-        public async Task<List<Process>> GetAllWithTasksAsync()
+    public async Task<Process> GetByIdAsync(int id)
+    {
+        using (var context = _contextFactory.CreateContext())
         {
-            using (var context = _contextFactory.CreateContext())
-            {
-                return await context.Processes
-                    .Include(p => p.Tasks)
-                        .ThenInclude(t => t.AssignedToUser)
-                    .OrderBy(p => p.Name)
-                    .ToListAsync();
-            }
-        }
-
-        public async Task<Process> GetByIdAsync(int id)
-        {
-            using (var context = _contextFactory.CreateContext())
-            {
-                return await context.Processes.FindAsync(id);
-            }
+            return await context.Processes.FindAsync(id);
         }
     }
 }

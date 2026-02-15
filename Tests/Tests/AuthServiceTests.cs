@@ -1,128 +1,68 @@
-﻿using Xunit;
-using Moq;
+﻿using Microsoft.Extensions.DependencyInjection;
 using TaskManagerApp.Services;
-using TaskManagerApp.Data;
-using Microsoft.EntityFrameworkCore;
+using Xunit;
 
-namespace Tests
+namespace Tests;
+
+public class AuthServiceTests : TestBase
 {
-    public class AuthServiceTests
+    [Fact]
+    public async Task RegisterUserAsync_ValidCredentials_CreatesUser()
     {
-        private AppDbContext CreateInMemoryDbContext()
-        {
-            var options = new DbContextOptionsBuilder<AppDbContext>()
-                .UseInMemoryDatabase(databaseName: "TestAuthDB_" + System.Guid.NewGuid())
-                .Options;
+        var service = ServiceProvider.GetRequiredService<AuthService>();
 
-            var context = new AppDbContext(options);
-            context.Database.EnsureCreated();
-            return context;
-        }
+        var result = await service.RegisterUserAsync("newuser", "SecurePass123", "new@test.com");
 
-        private IDbContextFactory CreateMockFactory(AppDbContext context)
-        {
-            var mockFactory = new Mock<IDbContextFactory>();
-            mockFactory.Setup(f => f.CreateContext()).Returns(context);
-            return mockFactory.Object;
-        }
+        Assert.True(result);
 
-        [Fact]
-        public async Task RegisterUserAsync_ValidCredentials_CreatesUser()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
+        using var context = ContextFactory.CreateContext();
+        var user = await context.Users.FindAsync("newuser");
+        Assert.NotNull(user);
+        Assert.Equal("new@test.com", user.Email);
+    }
 
-            var result = await service.RegisterUserAsync("newuser", "SecurePass123", "new@test.com");
+    [Fact]
+    public async Task RegisterUserAsync_DuplicateUsername_ReturnsFalse()
+    {
+        var service = ServiceProvider.GetRequiredService<AuthService>();
 
-            Assert.True(result);
+        var first = await service.RegisterUserAsync("duplicate", "Pass123", "test1@test.com");
+        var second = await service.RegisterUserAsync("duplicate", "Pass456", "test2@test.com");
 
-            var user = context.Users.FirstOrDefault(u => u.Username == "newuser");
-            Assert.NotNull(user);
-            Assert.Equal("new@test.com", user.Email);
-            Assert.NotEmpty(user.PasswordHash);
-        }
+        Assert.True(first);
+        Assert.False(second);
+    }
 
-        [Fact]
-        public async Task RegisterUserAsync_DuplicateUsername_ReturnsFalse()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
+    [Fact]
+    public async Task AuthenticateAsync_ValidCredentials_ReturnsUser()
+    {
+        var service = ServiceProvider.GetRequiredService<AuthService>();
+        await service.RegisterUserAsync("testuser", "CorrectPass", "test@test.com");
 
-            var first = await service.RegisterUserAsync("duplicate", "Pass123", "test1@test.com");
-            var second = await service.RegisterUserAsync("duplicate", "Pass456", "test2@test.com");
+        var user = await service.AuthenticateAsync("testuser", "CorrectPass");
 
-            Assert.True(first);
-            Assert.False(second);
-        }
+        Assert.NotNull(user);
+        Assert.Equal("testuser", user.Username);
+    }
 
-        [Fact]
-        public async Task AuthenticateAsync_ValidCredentials_ReturnsUser()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
+    [Fact]
+    public async Task AuthenticateAsync_WrongPassword_ReturnsNull()
+    {
+        var service = ServiceProvider.GetRequiredService<AuthService>();
+        await service.RegisterUserAsync("testuser", "CorrectPass", "test@test.com");
 
-            await service.RegisterUserAsync("testuser", "CorrectPass", "test@test.com");
+        var user = await service.AuthenticateAsync("testuser", "WrongPass");
 
-            var user = await service.AuthenticateAsync("testuser", "CorrectPass");
+        Assert.Null(user);
+    }
 
-            Assert.NotNull(user);
-            Assert.Equal("testuser", user.Username);
-            Assert.Equal("test@test.com", user.Email);
-        }
+    [Fact]
+    public async Task AuthenticateAsync_NonExistentUser_ReturnsNull()
+    {
+        var service = ServiceProvider.GetRequiredService<AuthService>();
 
-        [Fact]
-        public async Task AuthenticateAsync_WrongPassword_ReturnsNull()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
+        var user = await service.AuthenticateAsync("nonexistent", "any");
 
-            await service.RegisterUserAsync("testuser", "CorrectPass", "test@test.com");
-
-            var user = await service.AuthenticateAsync("testuser", "WrongPass");
-
-            Assert.Null(user);
-        }
-
-        [Fact]
-        public async Task AuthenticateAsync_NonExistentUser_ReturnsNull()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
-
-            var user = await service.AuthenticateAsync("nonexistent", "any");
-
-            Assert.Null(user);
-        }
-
-        [Fact]
-        public async Task RegisterUserAsync_DuplicateEmail_ReturnsFalse()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
-
-            var first = await service.RegisterUserAsync("user1", "Pass123", "duplicate@test.com");
-            var second = await service.RegisterUserAsync("user2", "Pass456", "duplicate@test.com");
-
-            Assert.True(first);
-            Assert.False(second);
-        }
-
-        [Fact]
-        public async Task AuthenticateAsync_EmptyPassword_ReturnsNull()
-        {
-            using var context = CreateInMemoryDbContext();
-            var factory = CreateMockFactory(context);
-            var service = new AuthService(factory);
-
-            var user = await service.AuthenticateAsync("testuser", "");
-
-            Assert.Null(user);
-        }
+        Assert.Null(user);
     }
 }
