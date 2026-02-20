@@ -11,7 +11,7 @@ public class ProcessServiceTests : TestBase
     [Fact]
     public async Task AddProcessAsync_AdminUser_Succeeds()
     {
-        await CreateAndSetupUserAsync("admin1", "Admin");
+        await CreateAndSignInUserAsync("admin1", "Admin");
         var service = ServiceProvider.GetRequiredService<ProcessService>();
 
         var (success, error) = await service.AddProcessAsync("Test Process");
@@ -23,7 +23,7 @@ public class ProcessServiceTests : TestBase
     [Fact]
     public async Task AddProcessAsync_NonAdminUser_ReturnsPermissionError()
     {
-        await CreateAndSetupUserAsync("worker1", "Worker");
+        await CreateAndSignInUserAsync("worker1", "Worker");
         var service = ServiceProvider.GetRequiredService<ProcessService>();
 
         var (success, error) = await service.AddProcessAsync("Test Process");
@@ -35,7 +35,7 @@ public class ProcessServiceTests : TestBase
     [Fact]
     public async Task UpdateProcessAsync_NonAdminUser_ReturnsPermissionError()
     {
-        await CreateAndSetupUserAsync("manager1", "Manager");
+        await CreateAndSignInUserAsync("manager1", "Manager");
         var service = ServiceProvider.GetRequiredService<ProcessService>();
 
         var (success, error) = await service.UpdateProcessAsync(1, "New Name");
@@ -47,7 +47,7 @@ public class ProcessServiceTests : TestBase
     [Fact]
     public async Task GetAllProcessesAsync_ReturnsAllProcesses()
     {
-        await CreateAndSetupUserAsync("admin1", "Admin");
+        await CreateAndSignInUserAsync("admin1", "Admin");
         var service = ServiceProvider.GetRequiredService<ProcessService>();
 
         using (var context = ContextFactory.CreateContext())
@@ -64,7 +64,7 @@ public class ProcessServiceTests : TestBase
     [Fact]
     public async Task DeleteProcessAsync_ProcessNotFound_ReturnsError()
     {
-        await CreateAndSetupUserAsync("admin1", "Admin");
+        await CreateAndSignInUserAsync("admin1", "Admin");
         var service = ServiceProvider.GetRequiredService<ProcessService>();
 
         var (success, error) = await service.DeleteProcessAsync(999);

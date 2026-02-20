@@ -11,7 +11,7 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task AddTaskAsync_WithEmptyName_ReturnsValidationError()
     {
-        await CreateAndSetupUserAsync("worker1", "Worker");
+        await CreateAndSignInUserAsync("worker1", "Worker");
         var service = ServiceProvider.GetRequiredService<TaskService>();
 
         var (success, error) = await service.AddTaskAsync("", 1, null);
@@ -23,8 +23,8 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task AddTaskAsync_WorkerAssigningToOtherUser_ReturnsPermissionError()
     {
-        await CreateAndSetupUserAsync("worker1", "Worker");
-        var service = ServiceProvider.GetRequiredService<TaskService>();  //Во всех тестах также использовал DI
+        await CreateAndSignInUserAsync("worker1", "Worker");
+        var service = ServiceProvider.GetRequiredService<TaskService>();
 
         var (success, error) = await service.AddTaskAsync("Test task", 1, 999);
 
@@ -35,7 +35,7 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task AddTaskAsync_AdminCanAssignToAnyUser_Succeeds()
     {
-        await CreateAndSetupUserAsync("admin1", "Admin");
+        await CreateAndSignInUserAsync("admin1", "Admin");
         var service = ServiceProvider.GetRequiredService<TaskService>();
 
         var (success, error) = await service.AddTaskAsync("Test task", 1, 999);
@@ -47,7 +47,7 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task CanEditTask_WorkerEditingOwnTask_ReturnsTrue()
     {
-        var currentUser = await CreateAndSetupUserAsync("worker1", "Worker");
+        var currentUser = await CreateAndSignInUserAsync("worker1", "Worker");
         var service = ServiceProvider.GetRequiredService<TaskService>();
 
         var ownTask = new TaskItem { Id = 1, AssignedToUserId = currentUser.Id };
@@ -61,7 +61,7 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task CanEditTask_WorkerEditingOtherTask_ReturnsFalse()
     {
-        await CreateAndSetupUserAsync("worker1", "Worker");
+        await CreateAndSignInUserAsync("worker1", "Worker");
         var service = ServiceProvider.GetRequiredService<TaskService>();
 
         var otherTask = new TaskItem { Id = 2, AssignedToUserId = 999 };
@@ -75,7 +75,7 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task GetTasksForProcessAsync_WorkerSeesOnlyOwnTasks()
     {
-        var currentUser = await CreateAndSetupUserAsync("worker1", "Worker");
+        var currentUser = await CreateAndSignInUserAsync("worker1", "Worker");
         var service = ServiceProvider.GetRequiredService<TaskService>();
 
         using (var context = ContextFactory.CreateContext())
@@ -94,7 +94,7 @@ public class TaskServiceTests : TestBase
     [Fact]
     public async Task DeleteTaskAsync_AdminCanDeleteAnything_Succeeds()
     {
-        await CreateAndSetupUserAsync("admin1", "Admin");
+        await CreateAndSignInUserAsync("admin1", "Admin");
         var service = ServiceProvider.GetRequiredService<TaskService>();
 
         using (var context = ContextFactory.CreateContext())

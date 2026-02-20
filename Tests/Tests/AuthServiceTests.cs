@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using TaskManagerApp.Services;
 using Xunit;
+using Microsoft.EntityFrameworkCore;
 
 namespace Tests;
 
@@ -16,9 +17,9 @@ public class AuthServiceTests : TestBase
         Assert.True(result);
 
         using var context = ContextFactory.CreateContext();
-        var user = await context.Users.FindAsync("newuser");
+        var user = await context.Users.SingleOrDefaultAsync(u => u.Username == "newuser");
         Assert.NotNull(user);
-        Assert.Equal("new@test.com", user.Email);
+        Assert.Equal("new@test.com", user!.Email);
     }
 
     [Fact]
@@ -42,7 +43,7 @@ public class AuthServiceTests : TestBase
         var user = await service.AuthenticateAsync("testuser", "CorrectPass");
 
         Assert.NotNull(user);
-        Assert.Equal("testuser", user.Username);
+        Assert.Equal("testuser", user!.Username);
     }
 
     [Fact]

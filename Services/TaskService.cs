@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using TaskManagerApp.Models;
 using TaskManagerApp.Repositories;
@@ -10,19 +11,23 @@ namespace TaskManagerApp.Services;
 public class TaskService
 {
     private readonly ITaskRepository _repository;
-    private readonly User _currentUser;
+    private readonly IUserSession _session;
 
-    public TaskService(ITaskRepository repository, User currentUser)
+    public TaskService(ITaskRepository repository, IUserSession session)
     {
         _repository = repository;
-        _currentUser = currentUser;
+        _session = session;
     }
+
+    private User CurrentUser =>
+        _session.CurrentUser ?? throw new InvalidOperationException("User is not authenticated.");
+
     public (bool canEdit, string error) CanEditTask(TaskItem task)
     {
-        if (_currentUser.Role == "Admin" || _currentUser.Role == "Manager")
+        if (CurrentUser.Role == "Admin" || CurrentUser.Role == "Manager")
             return (true, null);
 
-        if (_currentUser.Role == "Worker" && task.AssignedToUserId == _currentUser.Id)
+        if (CurrentUser.Role == "Worker" && task.AssignedToUserId == CurrentUser.Id)
             return (true, null);
 
         return (false, Strings.MainWindow_WorkerCanEditOnlyOwnTasks);
@@ -30,10 +35,10 @@ public class TaskService
 
     public (bool canDelete, string error) CanDeleteTask(TaskItem task)
     {
-        if (_currentUser.Role == "Admin" || _currentUser.Role == "Manager")
+        if (CurrentUser.Role == "Admin" || CurrentUser.Role == "Manager")
             return (true, null);
 
-        if (_currentUser.Role == "Worker" && task.AssignedToUserId == _currentUser.Id)
+        if (CurrentUser.Role == "Worker" && task.AssignedToUserId == CurrentUser.Id)
             return (true, null);
 
         return (false, Strings.MainWindow_WorkerCanDeleteOnlyOwnTasks);
@@ -44,7 +49,7 @@ public class TaskService
         if (string.IsNullOrWhiteSpace(taskName))
             return (false, Strings.MainWindow_TaskNameCannotBeEmpty);
 
-        if (_currentUser.Role == "Worker" && assignedToUserId.HasValue && assignedToUserId != _currentUser.Id)
+        if (CurrentUser.Role == "Worker" && assignedToUserId.HasValue && assignedToUserId != CurrentUser.Id)
             return (false, Strings.MainWindow_WorkerCanEditOnlyOwnTasks);
 
         try
@@ -53,7 +58,7 @@ public class TaskService
             {
                 TaskName = taskName,
                 ProcessId = processId,
-                AssignedToUserId = assignedToUserId ?? _currentUser.Id,
+                AssignedToUserId = assignedToUserId ?? CurrentUser.Id,
                 Status = "Pending",
                 CreatedAt = DateTime.Now
             };
@@ -113,7 +118,12 @@ public class TaskService
 
     public async Task<List<TaskItem>> GetTasksForProcessAsync(int processId)
     {
-        return await _repository.GetByProcessIdAsync(processId);
+        var tasks = await _repository.GetByProcessIdAsync(processId);
+
+        if (CurrentUser.Role == "Worker")
+            tasks = tasks.Where(t => t.AssignedToUserId == CurrentUser.Id).ToList();
+
+        return tasks;
     }
 
     public async Task<List<User>> GetWorkersAsync()

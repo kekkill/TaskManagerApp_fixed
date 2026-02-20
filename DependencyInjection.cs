@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using System;
 using TaskManagerApp.Data;
-using TaskManagerApp.Models;
 using TaskManagerApp.Repositories;
 using TaskManagerApp.Services;
 using TaskManagerApp.ViewModels;
@@ -20,6 +19,8 @@ public static class DependencyInjection
         _services.AddSingleton<IDbContextFactory>(sp =>
             new DbContextFactory(AppSettings.ConnectionString));
 
+        _services.AddSingleton<IUserSession, UserSession>();
+
         _services.AddTransient<ITaskRepository, EfTaskRepository>();
         _services.AddTransient<IProcessRepository, EfProcessRepository>();
 
@@ -32,13 +33,6 @@ public static class DependencyInjection
         _services.AddTransient<MainViewModel>();
         _services.AddTransient<MainWindow>();
 
-        _serviceProvider = _services.BuildServiceProvider();
-    }
-
-    public static void RegisterAuthenticatedUser(User user)
-    {
-        if (_services == null) Init();
-        _services.AddSingleton(user);
         _serviceProvider = _services.BuildServiceProvider();
     }
 

@@ -23,7 +23,6 @@ public partial class ChooseLanguage : MetroWindow
     {
         try
         {
-
             string selectedLanguage = LanguageComboBox.SelectedIndex == 0 ? "ru-RU" : "en-US";
             var culture = new CultureInfo(selectedLanguage);
             CultureInfo.CurrentUICulture = culture;
@@ -34,7 +33,7 @@ public partial class ChooseLanguage : MetroWindow
             var contextFactory = DependencyInjection.GetService<IDbContextFactory>();
             using (var context = contextFactory.CreateContext())
             {
-                await context.Database.MigrateAsync();  //Поменял на ассинхронный и убрал спиннер
+                await context.Database.MigrateAsync();
             }
 
             var authService = DependencyInjection.GetService<AuthService>();
@@ -42,11 +41,10 @@ public partial class ChooseLanguage : MetroWindow
 
             if (loginWindow.ShowDialog() == true && loginWindow.AuthenticatedUser != null)
             {
-
-                DependencyInjection.RegisterAuthenticatedUser(loginWindow.AuthenticatedUser);
+                var session = DependencyInjection.GetService<IUserSession>();
+                session.SignIn(loginWindow.AuthenticatedUser);
 
                 var mainWindow = DependencyInjection.GetService<MainWindow>();
-
                 mainWindow.Show();
                 this.Close();
             }

@@ -18,6 +18,7 @@
                    FontSize="24" 
                    FontWeight="Bold" 
                    Margin="0,0,0,20"/>
+
         <TabControl Grid.Row="1" TabStripPlacement="Top">
             <TabItem Header="{x:Static res:Strings.MainWindow_TabProcesses}">
                 <Grid Margin="10">
@@ -58,27 +59,35 @@
                               CanUserAddRows="False"
                               SelectionMode="Single"
                               SelectionUnit="FullRow">
+
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_IDColumn}" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_ProcessNameColumn}" Binding="{Binding Name}" Width="2*"/>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_TaskCountColumn}" Binding="{Binding Tasks.Count}" Width="80" IsReadOnly="True"/>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_CreatedColumn}" Binding="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy}}" Width="100" IsReadOnly="True"/>
-                            <DataGridTemplateColumn Header="{x:Static res:Strings.MainWindow_ActionsColumn}" Width="150">
+
+                            <DataGridTemplateColumn Header="{x:Static res:Strings.MainWindow_ActionsColumn}" Width="SizeToCells" MinWidth="220">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button Content="{x:Static res:Strings.MainWindow_DeleteButton}" 
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <Button Content="{x:Static res:Strings.MainWindow_DeleteButton}"
                                                     Command="{Binding DataContext.DeleteProcessCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                     CommandParameter="{Binding Id}"
                                                     Background="#FFF44336"
                                                     Foreground="White"
-                                                    Width="70"
-                                                    Margin="0,0,5,0"/>
-                                            <Button Content="{x:Static res:Strings.MainWindow_EditButton}" 
+                                                    MinWidth="85"
+                                                    Padding="10,4"
+                                                    HorizontalContentAlignment="Center"/>
+
+                                            <Button Content="{x:Static res:Strings.MainWindow_EditButton}"
                                                     Command="{Binding DataContext.EditProcessCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                    CommandParameter="{Binding Id}"
                                                     Background="#FF2196F3"
                                                     Foreground="White"
-                                                    Width="80"/>
+                                                    Margin="8,0,0,0"
+                                                    MinWidth="125"
+                                                    Padding="10,4"
+                                                    HorizontalContentAlignment="Center"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -132,6 +141,7 @@
                               CanUserAddRows="False"
                               SelectionMode="Single"
                               SelectionUnit="FullRow">
+
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_IDColumn}" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_TaskNameColumn}" Binding="{Binding TaskName}" Width="2*"/>
@@ -140,22 +150,29 @@
                                                 Binding="{Binding AssignedToUser.Username, TargetNullValue={x:Static res:Strings.AssignmentMessage}}" 
                                                 Width="120"/>
                             <DataGridTextColumn Header="{x:Static res:Strings.MainWindow_CreatedColumn}" Binding="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy}}" Width="100" IsReadOnly="True"/>
-                            <DataGridTemplateColumn Header="{x:Static res:Strings.MainWindow_ActionsColumn}" Width="150">
+
+                            <DataGridTemplateColumn Header="{x:Static res:Strings.MainWindow_ActionsColumn}" Width="SizeToCells" MinWidth="220">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button Content="{x:Static res:Strings.MainWindow_DeleteButton}" 
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <Button Content="{x:Static res:Strings.MainWindow_DeleteButton}"
                                                     Command="{Binding DataContext.DeleteTaskCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                     CommandParameter="{Binding Id}"
                                                     Background="#FFF44336"
                                                     Foreground="White"
-                                                    Width="70"
-                                                    Margin="0,0,5,0"/>
-                                            <Button Content="{x:Static res:Strings.MainWindow_EditButton}" 
+                                                    MinWidth="85"
+                                                    Padding="10,4"
+                                                    HorizontalContentAlignment="Center"/>
+
+                                            <Button Content="{x:Static res:Strings.MainWindow_EditButton}"
                                                     Command="{Binding DataContext.EditTaskCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                    CommandParameter="{Binding Id}"
                                                     Background="#FFFF9800"
                                                     Foreground="White"
-                                                    Width="80"/>
+                                                    Margin="8,0,0,0"
+                                                    MinWidth="125"
+                                                    Padding="10,4"
+                                                    HorizontalContentAlignment="Center"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -170,6 +187,7 @@
                 </Grid>
             </TabItem>
         </TabControl>
+
         <Button x:Name="Check" Content="?" HorizontalAlignment="Left" Margin="942,-1,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.74,0.206"/>
     </Grid>
 </Controls:MetroWindow>

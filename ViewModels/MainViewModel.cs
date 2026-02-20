@@ -17,7 +17,7 @@ public class MainViewModel : INotifyPropertyChanged
 {
     private readonly TaskService _taskService;
     private readonly ProcessService _processService;
-    private readonly User _currentUser;
+    private readonly IUserSession _session;
     private readonly IDialogService _dialogService;
 
     private bool _isInitializing = true;
@@ -68,11 +68,14 @@ public class MainViewModel : INotifyPropertyChanged
         private set { _totalTasksText = value; OnPropertyChanged(); }
     }
 
+    private User CurrentUser =>
+        _session.CurrentUser ?? throw new InvalidOperationException("User is not authenticated.");
+
     public bool IsAddTaskEnabled => SelectedProcess != null;
     public bool IsEditTaskEnabled => SelectedTask != null;
-    public bool CanEditProcesses => _currentUser.Role == "Admin";
+    public bool CanEditProcesses => CurrentUser.Role == "Admin";
     public Visibility EditProcessButtonVisibility =>
-        _currentUser.Role == "Admin" ? Visibility.Visible : Visibility.Collapsed;
+        CurrentUser.Role == "Admin" ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand RefreshCommand { get; }
     public ICommand AddTaskCommand { get; }
@@ -85,12 +88,12 @@ public class MainViewModel : INotifyPropertyChanged
     public MainViewModel(
         TaskService taskService,
         ProcessService processService,
-        User currentUser,
+        IUserSession session,
         IDialogService dialogService)
     {
         _taskService = taskService;
         _processService = processService;
-        _currentUser = currentUser;
+        _session = session;
         _dialogService = dialogService;
 
         Processes = new ObservableCollection<Process>();
@@ -120,21 +123,19 @@ public class MainViewModel : INotifyPropertyChanged
             if (Processes.Any())
             {
                 await Task.Delay(50);
-
                 SelectedProcess = Processes.First();
-
                 _isInitializing = false;
             }
             else
             {
                 Tasks.Clear();
-                _isInitializing = false; 
+                _isInitializing = false;
             }
         }
         catch (Exception ex)
         {
             _dialogService.ShowMessageBox(ex.Message, Strings.MainWindow_ErrorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
-            _isInitializing = false; 
+            _isInitializing = false;
         }
     }
 
@@ -162,7 +163,7 @@ public class MainViewModel : INotifyPropertyChanged
             Tasks.Clear();
             foreach (var t in tasks) Tasks.Add(t);
 
-            TotalTasksText = _currentUser.Role == "Worker"
+            TotalTasksText = CurrentUser.Role == "Worker"
                 ? string.Format(Strings.MainWindow_YourTasksCount, tasks.Count)
                 : tasks.Count.ToString();
 
@@ -196,7 +197,7 @@ public class MainViewModel : INotifyPropertyChanged
         try
         {
             List<User> workers = null;
-            if (_currentUser.Role == "Admin" || _currentUser.Role == "Manager")
+            if (CurrentUser.Role == "Admin" || CurrentUser.Role == "Manager")
             {
                 workers = await _taskService.GetWorkersAsync();
             }
@@ -232,7 +233,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     private async Task AddProcessAsync()
     {
-        if (_currentUser.Role != "Admin")
+        if (CurrentUser.Role != "Admin")
         {
             _dialogService.ShowMessageBox(Strings.MainWindow_AdminOnlyAddProcesses, Strings.MainWindow_WarningTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
@@ -271,7 +272,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     private async Task EditProcessAsync()
     {
-        if (_currentUser.Role != "Admin" || SelectedProcess == null) return;
+        if (CurrentUser.Role != "Admin" || SelectedProcess == null) return;
 
         if (_dialogService.ShowInputDialog(
             Strings.MainWindow_EditProcessTitle,
@@ -313,7 +314,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         try
         {
-            var workers = (_currentUser.Role == "Admin" || _currentUser.Role == "Manager")
+            var workers = (CurrentUser.Role == "Admin" || CurrentUser.Role == "Manager")
                 ? await _taskService.GetWorkersAsync()
                 : null;
 
@@ -373,7 +374,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     private async Task DeleteProcessAsync(object parameter)
     {
-        if (_currentUser.Role != "Admin") return;
+        if (CurrentUser.Role != "Admin") return;
 
         var processId = parameter as int?;
         if (!processId.HasValue) return;

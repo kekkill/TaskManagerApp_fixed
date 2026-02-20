@@ -10,17 +10,20 @@ namespace TaskManagerApp.Services;
 public class ProcessService
 {
     private readonly IProcessRepository _repository;
-    private readonly User _currentUser;
+    private readonly IUserSession _session;
 
-    public ProcessService(IProcessRepository repository, User currentUser)
+    public ProcessService(IProcessRepository repository, IUserSession session)
     {
         _repository = repository;
-        _currentUser = currentUser;
+        _session = session;
     }
+
+    private User CurrentUser =>
+        _session.CurrentUser ?? throw new InvalidOperationException("User is not authenticated.");
 
     public async Task<(bool success, string error)> AddProcessAsync(string name)
     {
-        if (_currentUser.Role != "Admin")
+        if (CurrentUser.Role != "Admin")
             return (false, Strings.MainWindow_AdminOnlyAddProcesses);
 
         if (string.IsNullOrWhiteSpace(name))
@@ -31,7 +34,7 @@ public class ProcessService
             var process = new Process
             {
                 Name = name,
-                OwnerUserId = _currentUser.Id,
+                OwnerUserId = CurrentUser.Id,
                 CreatedAt = DateTime.Now,
                 Status = "Active"
             };
@@ -48,7 +51,7 @@ public class ProcessService
 
     public async Task<(bool success, string error)> UpdateProcessAsync(int id, string newName)
     {
-        if (_currentUser.Role != "Admin")
+        if (CurrentUser.Role != "Admin")
             return (false, Strings.MainWindow_AdminOnlyEditProcesses);
 
         if (string.IsNullOrWhiteSpace(newName))
@@ -75,7 +78,7 @@ public class ProcessService
 
     public async Task<(bool success, string error)> DeleteProcessAsync(int id)
     {
-        if (_currentUser.Role != "Admin")
+        if (CurrentUser.Role != "Admin")
             return (false, Strings.MainWindow_AdminOnlyEditProcesses);
 
         try

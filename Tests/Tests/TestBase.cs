@@ -25,6 +25,8 @@ public abstract class TestBase : IDisposable
             .Options;
 
         Services.AddSingleton<IDbContextFactory>(sp => new DbContextFactoryForTests(_dbOptions));
+        Services.AddSingleton<IUserSession, UserSession>();
+
         Services.AddTransient<ITaskRepository, EfTaskRepository>();
         Services.AddTransient<IProcessRepository, EfProcessRepository>();
         Services.AddTransient<AuthService>();
@@ -35,13 +37,7 @@ public abstract class TestBase : IDisposable
         ContextFactory = ServiceProvider.GetRequiredService<IDbContextFactory>();
     }
 
-    protected void SetupUserInDI(User user)
-    {
-        Services.AddSingleton(user);
-        ServiceProvider = Services.BuildServiceProvider();
-    }
-
-    protected async Task<User> CreateAndSetupUserAsync(string username, string role = "Worker")
+    protected async Task<User> CreateAndSignInUserAsync(string username, string role = "Worker")
     {
         using var context = ContextFactory.CreateContext();
         var user = new User
@@ -53,10 +49,13 @@ public abstract class TestBase : IDisposable
             Role = role,
             CreatedAt = DateTime.Now
         };
+
         context.Users.Add(user);
         await context.SaveChangesAsync();
 
-        SetupUserInDI(user);
+        var session = ServiceProvider.GetRequiredService<IUserSession>();
+        session.SignIn(user);
+
         return user;
     }
 
